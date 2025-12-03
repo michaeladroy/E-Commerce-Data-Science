@@ -28,9 +28,9 @@ products = pd.read_csv('products.csv')
 customers = pd.read_csv('customers.csv')
 sellers = pd.read_csv('sellers.csv')
 
-print(f"✅ Orders: {orders.shape}")
-print(f"✅ Order items: {order_items.shape}")
-print(f"✅ Products: {products.shape}")
+print(f" Orders: {orders.shape}")
+print(f" Order items: {order_items.shape}")
+print(f" Products: {products.shape}")
 
 # PART 2: CREATE MODELING-READY TABLE (SECTION 1)
 
@@ -214,7 +214,7 @@ correlation = df_clean['total_freight'].corr(df_clean['delivery_time_days'])
 print(f" Correlation: {correlation:.3f}")
 
 # 4. Multi-item order delays
-print("\n4️⃣ MULTI-ITEM ORDER DELAYS...")
+print("\n MULTI-ITEM ORDER DELAYS...")
 df_analysis['order_size_group'] = pd.cut(df_analysis['total_items'], 
                                         bins=[0, 1, 2, 3, 5, 100],
                                         labels=['1 item', '2 items', '3 items', '4-5 items', '6+ items'])
@@ -239,7 +239,7 @@ for i, row in size_delays.iterrows():
     print(f" {row['order_size_group']}: {row['delay_rate']:.1%}")
 
 # 5. Seasonality
-print("\n5️⃣ SEASONALITY ANALYSIS...")
+print("\n SEASONALITY ANALYSIS...")
 monthly_stats = df_analysis.groupby('order_month').agg(
     order_volume=('order_id', 'count'),
     delay_rate=('is_delayed', 'mean')
@@ -665,4 +665,5 @@ print(" - section2_insights.png (Section 2)")
 print(" - section3_model_evaluation.png (Section 3)")
 print(" - feature_importance.png (Section 3)")
 print(" - Complete analysis report in console")
+
 print("=" * 60)
